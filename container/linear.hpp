@@ -15,77 +15,81 @@ namespace lasd {
 
 template <typename Data>
 class LinearContainer: virtual public PreOrderTraversableContainer<Data>, virtual public PostOrderTraversableContainer<Data> {
-  // Must extend PreOrderTraversableContainer<Data>,
-  //             PostOrderTraversableContainer<Data>
+    // Must extend PreOrderTraversableContainer<Data>,
+    //             PostOrderTraversableContainer<Data>
 
-private:
+    private:
 
-protected:
+        // ...
 
-  using Container::size;
-  static constexpr auto invalidIndex = ULONG_MAX;
-  // ...
+    protected:
 
-public:
+        using Container::size;
+        
+        // Default constructor
+        // LinearContainer() specifiers;
+        LinearContainer() = default;
 
-  // Destructor
-  // ~LinearContainer() specifiers
-  virtual ~LinearContainer() = default;
+    public:
 
-  /* ************************************************************************ */
+        // Destructor
+        // ~LinearContainer() specifiers
+        virtual ~LinearContainer() = default;
 
-  // Copy assignment
-  // type operator=(argument); // Copy assignment of abstract types is not possible.
-  LinearContainer &operator = (const LinearContainer &) = delete;
+        /* ************************************************************************ */
 
-  // Move assignment
-  // type operator=(argument); // Move assignment of abstract types is not possible.
-  LinearContainer &operator = (LinearContainer &&) noexcept = delete;
+        // Copy assignment
+        // type operator=(argument); // Copy assignment of abstract types is not possible.
+        LinearContainer &operator = (const LinearContainer &) = delete;
 
-  /* ************************************************************************ */
+        // Move assignment
+        // type operator=(argument); // Move assignment of abstract types is not possible.
+        LinearContainer &operator = (LinearContainer &&) noexcept = delete;
 
-  // Comparison operators
-  // type operator==(argument) specifiers; // Comparison of abstract types is possible.
-  // type operator!=(argument) specifiers; // Comparison of abstract types is possible.
-  bool operator == (const LinearContainer &) const noexcept;
-  inline bool operator != (const LinearContainer & container) const noexcept { return !( *(this) == container ); }
-  
-  /* ************************************************************************ */
+        /* ************************************************************************ */
 
-  // Specific member functions
+        // Comparison operators
+        // type operator==(argument) specifiers; // Comparison of abstract types is possible.
+        // type operator!=(argument) specifiers; // Comparison of abstract types is possible.
+        bool operator == (const LinearContainer &) const noexcept;
+        inline bool operator != (const LinearContainer & container) const noexcept { return !( *(this) == container ); }
+        
+        /* ************************************************************************ */
 
-  // type operator[](argument) specifiers; // (non-mutable version; concrete function must throw std::out_of_range when out of range)
-  virtual const Data & operator[](const unsigned long) const = 0;
+        // Specific member functions
 
-  // type Front() specifiers; // (non-mutable version; concrete function must throw std::length_error when empty)
-  virtual inline const Data & Front() const;
+        // type operator[](argument) specifiers; // (non-mutable version; concrete function must throw std::out_of_range when out of range)
+        virtual const Data & operator[](const unsigned long) const = 0;
 
-  // type Back() specifiers; // (non-mutable version; concrete function must throw std::length_error when empty)
-  virtual inline const Data & Back() const;
+        // type Front() specifiers; // (non-mutable version; concrete function must throw std::length_error when empty)
+        virtual inline const Data & Front() const;
 
-  /* ************************************************************************ */
+        // type Back() specifiers; // (non-mutable version; concrete function must throw std::length_error when empty)
+        virtual inline const Data & Back() const;
 
-  // Specific member function (inherited from TraversableContainer)
+        /* ************************************************************************ */
 
-  // using typename TraversableContainer<Data>::TraverseFun;
-  using typename TraversableContainer<Data>::TraverseFun;
+        // Specific member function (inherited from TraversableContainer)
 
-  // type Traverse(argument) specifiers; // Override TraversableContainer member
-  inline void Traverse(TraverseFun traverseFunction) const override { PreOrderTraverse(traverseFunction); }
+        // using typename TraversableContainer<Data>::TraverseFun;
+        using typename TraversableContainer<Data>::TraverseFun;
 
-  /* ************************************************************************ */
+        // type Traverse(argument) specifiers; // Override TraversableContainer member
+        inline void Traverse(TraverseFun traverseFunction) const override { PreOrderTraverse(traverseFunction); }
 
-  // Specific member function (inherited from PreOrderTraversableContainer)
+        /* ************************************************************************ */
 
-  // type PreOrderTraverse(argument) specifiers; // Override PreOrderTraversableContainer member
-  inline void PreOrderTraverse(TraverseFun) const override;
+        // Specific member function (inherited from PreOrderTraversableContainer)
 
-  /* ************************************************************************ */
+        // type PreOrderTraverse(argument) specifiers; // Override PreOrderTraversableContainer member
+        inline void PreOrderTraverse(TraverseFun) const override;
 
-  // Specific member function (inherited from PostOrderTraversableContainer)
+        /* ************************************************************************ */
 
-  // type PostOrderTraverse(argument) specifiers; // Override PostOrderTraversableContainer member
-  inline void PostOrderTraverse(TraverseFun) const override;
+        // Specific member function (inherited from PostOrderTraversableContainer)
+
+        // type PostOrderTraverse(argument) specifiers; // Override PostOrderTraversableContainer member
+        inline void PostOrderTraverse(TraverseFun) const override;
 
 };
 
@@ -93,128 +97,132 @@ public:
 
 template <typename Data>
 class MutableLinearContainer: virtual public LinearContainer<Data>, virtual public PreOrderMappableContainer<Data>, virtual public PostOrderMappableContainer<Data> {
-  // Must extend LinearContainer<Data>,
-  //             PreOrderMappableContainer<Data>,
-  //             PostOrderMappableContainer<Data>
+    // Must extend LinearContainer<Data>,
+    //             PreOrderMappableContainer<Data>,
+    //             PostOrderMappableContainer<Data>
 
-private:
+    private:
 
-  // ...
+        // ...
 
-protected:
+    protected:
 
-  using Container::size;
+        using Container::size;
 
-  // ...
+        // Default constructor
+        // MutableLinearContainer() specifiers;
+        MutableLinearContainer() = default;
 
-public:
 
-  // Destructor
-  // ~MutableLinearContainer() specifiers
-  virtual ~MutableLinearContainer() = default;
+    public:
 
-  /* ************************************************************************ */
+        // Destructor
+        // ~MutableLinearContainer() specifiers
+        virtual ~MutableLinearContainer() = default;
 
-  // Copy assignment
-  // type operator=(argument); // Copy assignment of abstract types is not possible.
-  MutableLinearContainer &operator = (const MutableLinearContainer &) = delete;
+        /* ************************************************************************ */
 
-  // Move assignment
-  // type operator=(argument); // Move assignment of abstract types is not possible.
-  MutableLinearContainer &operator = (MutableLinearContainer &&) noexcept = delete;
-  /* ************************************************************************ */
+        // Copy assignment
+        // type operator=(argument); // Copy assignment of abstract types is not possible.
+        MutableLinearContainer &operator = (const MutableLinearContainer &) = delete;
 
-  // type operator[](argument) specifiers; // (non-mutable version; concrete function must throw std::out_of_range when out of range)
-  using LinearContainer<Data>::operator[];
+        // Move assignment
+        // type operator=(argument); // Move assignment of abstract types is not possible.
+        MutableLinearContainer &operator = (MutableLinearContainer &&) noexcept = delete;
+        /* ************************************************************************ */
 
-  // type Front() specifiers; // (non-mutable version; concrete function must throw std::length_error when empty)
-  using LinearContainer<Data>::Front;
+        // type operator[](argument) specifiers; // (non-mutable version; concrete function must throw std::out_of_range when out of range)
+        using LinearContainer<Data>::operator[];
 
-  // type Back() specifiers; // (non-mutable version; concrete function must throw std::length_error when empty)
-  using LinearContainer<Data>::Back;
+        // type Front() specifiers; // (non-mutable version; concrete function must throw std::length_error when empty)
+        using LinearContainer<Data>::Front;
 
-  /* ************************************************************************ */
+        // type Back() specifiers; // (non-mutable version; concrete function must throw std::length_error when empty)
+        using LinearContainer<Data>::Back;
 
-  // Specific member functions
+        /* ************************************************************************ */
 
-  // type operator[](argument) specifiers; // (mutable version; concrete function must throw std::out_of_range when out of range)
-  virtual Data & operator[](const unsigned long) = 0;
+        // Specific member functions
 
-  // type Front() specifiers; // (mutable version; concrete function must throw std::length_error when empty)
-  virtual inline Data & Front();
+        // type operator[](argument) specifiers; // (mutable version; concrete function must throw std::out_of_range when out of range)
+        virtual Data & operator[](const unsigned long) = 0;
 
-  // type Back() specifiers; // (mutable version; concrete function must throw std::length_error when empty)
-  virtual inline Data & Back();
+        // type Front() specifiers; // (mutable version; concrete function must throw std::length_error when empty)
+        virtual inline Data & Front();
 
-  /* ************************************************************************ */
+        // type Back() specifiers; // (mutable version; concrete function must throw std::length_error when empty)
+        virtual inline Data & Back();
 
-  // Specific member function (inherited from MappableContainer)
+        /* ************************************************************************ */
 
-  // using typename MappableContainer<Data>::MapFun;
-  using typename MappableContainer<Data>::MapFun;
+        // Specific member function (inherited from MappableContainer)
 
-  // type Map(argument) specifiers; // Override MappableContainer member
-  inline void Map(MapFun mapFunction) override { PreOrderMap(mapFunction); }
+        // using typename MappableContainer<Data>::MapFun;
+        using typename MappableContainer<Data>::MapFun;
 
-  /* ************************************************************************ */
+        // type Map(argument) specifiers; // Override MappableContainer member
+        inline void Map(MapFun mapFunction) override { PreOrderMap(mapFunction); }
 
-  // Specific member function (inherited from PreOrderMappableContainer)
+        /* ************************************************************************ */
 
-  // type PreOrderMap(argument) specifiers; // Override PreOrderMappableContainer member
-  inline void PreOrderMap(MapFun) override;
+        // Specific member function (inherited from PreOrderMappableContainer)
 
-  /* ************************************************************************ */
+        // type PreOrderMap(argument) specifiers; // Override PreOrderMappableContainer member
+        inline void PreOrderMap(MapFun) override;
 
-  // Specific member function (inherited from PostOrderMappableContainer)
+        /* ************************************************************************ */
 
-  // type PostOrderMap(argument) specifiers; // Override PostOrderMappableContainer member
-  inline void PostOrderMap(MapFun) override;
+        // Specific member function (inherited from PostOrderMappableContainer)
+
+        // type PostOrderMap(argument) specifiers; // Override PostOrderMappableContainer member
+        inline void PostOrderMap(MapFun) override;
 
 };
 
 template <typename Data>
 class SortableLinearContainer: virtual public MutableLinearContainer<Data> {
-  // Must extend MutableLinearContainer<Data>
+    // Must extend MutableLinearContainer<Data>
 
-private:
+    private:
 
-  // ...
+        // ...
 
-protected:
+    protected:
 
-  using Container::size;
-  using LinearContainer<Data>::invalidIndex;
+        using Container::size;
 
-  // ...
+        // Default constructor
+        // SortableLinearContainer() specifiers;
+        SortableLinearContainer() = default;
 
-public:
+    public:
 
-  // Destructor
-  // ~SortableLinearContainer() specifiers
-  virtual ~SortableLinearContainer() = default;
+        // Destructor
+        // ~SortableLinearContainer() specifiers
+        virtual ~SortableLinearContainer() = default;
 
-  /* ************************************************************************ */
+        /* ************************************************************************ */
 
-  // Copy assignment
-  // type operator=(argument); // Copy assignment of abstract types is not possible.
-  SortableLinearContainer &operator = (const SortableLinearContainer &) = delete; 
+        // Copy assignment
+        // type operator=(argument); // Copy assignment of abstract types is not possible.
+        SortableLinearContainer &operator = (const SortableLinearContainer &) = delete; 
 
-  // Move assignment
-  // type operator=(argument); // Move assignment of abstract types is not be possible.
-  SortableLinearContainer &operator = (SortableLinearContainer &&) = delete;
+        // Move assignment
+        // type operator=(argument); // Move assignment of abstract types is not be possible.
+        SortableLinearContainer &operator = (SortableLinearContainer &&) = delete;
 
-  /* ************************************************************************ */
+        /* ************************************************************************ */
 
-  // Specific member function
+        // Specific member function
 
-  // type Sort() specifiers;
-  virtual inline void Sort() noexcept { InsertionSort(); }
+        // type Sort() specifiers;
+        virtual inline void Sort() noexcept { InsertionSort(); }
 
-protected:
+    protected:
 
-  // Auxiliary member functions
+        // Auxiliary member functions
 
-  void InsertionSort() noexcept;
+        void InsertionSort() noexcept;
 
 };
 
