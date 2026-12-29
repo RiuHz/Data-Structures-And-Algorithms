@@ -10,153 +10,157 @@ namespace lasd {
 
 class Container {
 
-private:
+    private:
 
-  // ...
+        // ...
 
-protected:
+    protected:
 
-  // ...
-  unsigned long size = 0;
+        // ...
+        unsigned long size = 0;
 
-  /* ************************************************************************ */
+        /* ************************************************************************ */
 
-  // Default constructor
-  // Container() specifiers;
-  Container() = default;
+        // Default constructor
+        // Container() specifiers;
+        Container() = default;
 
-public:
+    public:
 
-  // Destructor
-  // ~Container() specifiers
-  virtual ~Container() = default;
+        // Destructor
+        // ~Container() specifiers
+        virtual ~Container() = default;
 
-  /* ************************************************************************ */
+        /* ************************************************************************ */
 
-  // Copy assignment
-  // type operator=(argument); // Copy assignment of abstract types is not possible.
-  Container &operator = (const Container &) = delete;
+        // Copy assignment
+        // type operator=(argument); // Copy assignment of abstract types is not possible.
+        Container &operator = (const Container &) = delete;
 
-  // Move assignment
-  // type operator=(argument); // Move assignment of abstract types is not possible.
-  Container &operator = (Container &&) noexcept = delete;
+        // Move assignment
+        // type operator=(argument); // Move assignment of abstract types is not possible.
+        Container &operator = (Container &&) noexcept = delete;
 
-  /* ************************************************************************ */
+        /* ************************************************************************ */
 
-  // Comparison operators
-  // type operator==(argument) specifiers; // Comparison of abstract types is not possible.
-  // type operator!=(argument) specifiers; // Comparison of abstract types is not possible.
-  bool operator == (const Container &) const noexcept = delete;
-  bool operator != (const Container &) const noexcept = delete;
+        // Comparison operators
+        // type operator==(argument) specifiers; // Comparison of abstract types is not possible.
+        // type operator!=(argument) specifiers; // Comparison of abstract types is not possible.
+        bool operator == (const Container &) const noexcept = delete;
+        bool operator != (const Container &) const noexcept = delete;
 
-  /* ************************************************************************ */
+        /* ************************************************************************ */
 
-  // Specific member functions
+        // Specific member functions
 
-  // type Empty() specifiers; // (concrete function should not throw exceptions)
-  inline bool Empty() const noexcept { return (size == 0); }
+        // type Empty() specifiers; // (concrete function should not throw exceptions)
+        inline bool Empty() const noexcept { return size == 0; }
 
-  // type Size() specifiers; // (concrete function should not throw exceptions)
-  inline unsigned long Size() const noexcept { return size; }
+        // type Size() specifiers; // (concrete function should not throw exceptions)
+        inline unsigned long Size() const noexcept { return size; }
 
 };
 
 /* ************************************************************************** */
 
 class ClearableContainer: virtual public Container {
-  // Must extend Container
+    // Must extend Container
 
-private:
+    private:
 
-  // ...
+        // ...
 
-protected:
+    protected:
 
-  // ...
+        // Default constructor
+        // ClearableContainer() specifiers;
+        ClearableContainer() = default;
 
-public:
+    public:
 
-  // Destructor
-  // ~ClearableContainer() specifiers
-  virtual ~ClearableContainer() = default;
+        // Destructor
+        // ~ClearableContainer() specifiers
+        virtual ~ClearableContainer() = default;
 
-  /* ************************************************************************ */
+        /* ************************************************************************ */
 
-  // Copy assignment
-  // type operator=(argument); // Copy assignment of abstract types is not possible.
-  ClearableContainer &operator = (ClearableContainer &) = delete;
+        // Copy assignment
+        // type operator=(argument); // Copy assignment of abstract types is not possible.
+        ClearableContainer &operator = (ClearableContainer &) = delete;
 
-  // Move assignment
-  // type operator=(argument); // Move assignment of abstract types is not possible.
-  ClearableContainer &&operator = (ClearableContainer &&) = delete;
+        // Move assignment
+        // type operator=(argument); // Move assignment of abstract types is not possible.
+        ClearableContainer &&operator = (ClearableContainer &&) = delete;
 
-  /* ************************************************************************ */
+        /* ************************************************************************ */
 
-  // Comparison operators
-  // type operator==(argument) specifiers; // Comparison of abstract types is not possible.
-  // type operator!=(argument) specifiers; // Comparison of abstract types is not possible.
-  ClearableContainer &operator == (ClearableContainer &) const noexcept = delete;
-  ClearableContainer &operator != (ClearableContainer &) const noexcept = delete;
+        // Comparison operators
+        // type operator==(argument) specifiers; // Comparison of abstract types is not possible.
+        // type operator!=(argument) specifiers; // Comparison of abstract types is not possible.
+        ClearableContainer &operator == (ClearableContainer &) const noexcept = delete;
+        ClearableContainer &operator != (ClearableContainer &) const noexcept = delete;
 
-  /* ************************************************************************ */
+        /* ************************************************************************ */
 
-  // Specific member functions
+        // Specific member functions
 
-  // type Clear() specifiers;
-  virtual void Clear() = 0;
+        // type Clear() specifiers;
+        virtual void Clear() = 0;
 
 };
 
 /* ************************************************************************** */
 
 class ResizableContainer: virtual public ClearableContainer {
-  // Must extend ClearableContainer
+    // Must extend ClearableContainer
 
-private:
+    private:
 
-  // ...
+        // ...
 
-protected:
+    protected:
 
-  // ...
+        // Default constructor
+        // ResizableContainer() specifiers;
+        ResizableContainer() = default;
 
-public:
+    public:
 
-  // Destructor
-  // ~ResizableContainer() specifiers
-  virtual ~ResizableContainer() = default;
+        // Destructor
+        // ~ResizableContainer() specifiers
+        virtual ~ResizableContainer() = default;
 
-  /* ************************************************************************ */
+        /* ************************************************************************ */
 
-  // Copy assignment
-  // type operator=(argument); // Copy assignment of abstract types is not possible.
-  ResizableContainer &operator = (const ResizableContainer &) = delete;
+        // Copy assignment
+        // type operator=(argument); // Copy assignment of abstract types is not possible.
+        ResizableContainer &operator = (const ResizableContainer &) = delete;
 
-  // Move assignment
-  // type operator=(argument); // Move assignment of abstract types is not possible.
-  ResizableContainer &operator = (const ResizableContainer &&) noexcept = delete;
+        // Move assignment
+        // type operator=(argument); // Move assignment of abstract types is not possible.
+        ResizableContainer &operator = (const ResizableContainer &&) noexcept = delete;
 
-  /* ************************************************************************ */
+        /* ************************************************************************ */
 
-  // Comparison operators
-  // type operator==(argument) specifiers; // Comparison of abstract types is not possible.
-  // type operator!=(argument) specifiers; // Comparison of abstract types is not possible.
-  ResizableContainer operator == (const ResizableContainer &) const noexcept = delete;
-  ResizableContainer operator != (const ResizableContainer &&) const noexcept = delete; 
+        // Comparison operators
+        // type operator==(argument) specifiers; // Comparison of abstract types is not possible.
+        // type operator!=(argument) specifiers; // Comparison of abstract types is not possible.
+        ResizableContainer operator == (const ResizableContainer &) const noexcept = delete;
+        ResizableContainer operator != (const ResizableContainer &&) const noexcept = delete; 
 
-  /* ************************************************************************ */
+        /* ************************************************************************ */
 
-  // Specific member functions
+        // Specific member functions
 
-  // type Resize(argument) specifiers;
-  virtual void Resize(const unsigned long) = 0;
+        // type Resize(argument) specifiers;
+        virtual void Resize(const unsigned long) = 0;
 
-  /* ************************************************************************ */
+        /* ************************************************************************ */
 
-  // Specific member function (inherited from ClearableContainer)
+        // Specific member function (inherited from ClearableContainer)
 
-  // type Clear() specifiers; // Override ClearableContainer member
-  inline void Clear() override { Resize(0); }
+        // type Clear() specifiers; // Override ClearableContainer member
+        inline void Clear() override { Resize(0); }
 
 };
 
