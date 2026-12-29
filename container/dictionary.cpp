@@ -88,7 +88,7 @@ inline bool DictionaryContainer<Data>::RemoveSome(const TraversableContainer<Dat
 template<typename Data>
 inline Data OrderedDictionaryContainer<Data>::MinNRemove() {
     if (this -> Empty())
-        throw std::length_error("Struttura vuota");
+        throw std::length_error("Empty Data Structure");
 
     Data min = Min();
     this -> Remove(min);
@@ -99,7 +99,7 @@ inline Data OrderedDictionaryContainer<Data>::MinNRemove() {
 template<typename Data>
 inline void OrderedDictionaryContainer<Data>::RemoveMin() {
     if (this -> Empty())
-        throw std::length_error("Struttura vuota");
+        throw std::length_error("Empty Data Structure");
 
     this -> Remove(Min());
 };
@@ -107,7 +107,7 @@ inline void OrderedDictionaryContainer<Data>::RemoveMin() {
 template<typename Data>
 inline Data OrderedDictionaryContainer<Data>::MaxNRemove() {
     if (this -> Empty())
-        throw std::length_error("Struttura vuota");
+        throw std::length_error("Empty Data Structure");
 
     Data max = Max();
     this -> Remove(max);
@@ -118,7 +118,7 @@ inline Data OrderedDictionaryContainer<Data>::MaxNRemove() {
 template<typename Data>
 inline void OrderedDictionaryContainer<Data>::RemoveMax() {
     if (this -> Empty())
-        throw std::length_error("Struttura vuota");
+        throw std::length_error("Empty Data Structure");
 
     this -> Remove(Max());
 }
@@ -126,7 +126,7 @@ inline void OrderedDictionaryContainer<Data>::RemoveMax() {
 template<typename Data>
 inline Data OrderedDictionaryContainer<Data>::PredecessorNRemove(const Data & data) {
     if (this -> Empty())
-        throw std::length_error("Struttura vuota");
+        throw std::length_error("Empty Data Structure");
 
     Data predecessor = Predecessor(data);
     this -> Remove(predecessor);
@@ -137,7 +137,7 @@ inline Data OrderedDictionaryContainer<Data>::PredecessorNRemove(const Data & da
 template<typename Data>
 inline void OrderedDictionaryContainer<Data>::RemovePredecessor(const Data & data) {
     if (this -> Empty())
-        throw std::length_error("Struttura vuota");
+        throw std::length_error("Empty Data Structure");
 
     this -> Remove(Predecessor(data));
 }
@@ -145,7 +145,7 @@ inline void OrderedDictionaryContainer<Data>::RemovePredecessor(const Data & dat
 template<typename Data>
 inline Data OrderedDictionaryContainer<Data>::SuccessorNRemove(const Data & data) {
     if (this -> Empty())
-        throw std::length_error("Struttura vuota");
+        throw std::length_error("Empty Data Structure");
 
     Data successor = Successor(data);
     this -> Remove(successor);
@@ -156,7 +156,7 @@ inline Data OrderedDictionaryContainer<Data>::SuccessorNRemove(const Data & data
 template<typename Data>
 inline void OrderedDictionaryContainer<Data>::RemoveSuccessor(const Data & data) {
     if (this -> Empty())
-        throw std::length_error("Struttura vuota");
+        throw std::length_error("Empty Data Structure");
 
     this -> Remove(Successor(data));
 }
