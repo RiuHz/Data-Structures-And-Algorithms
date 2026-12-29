@@ -18,49 +18,51 @@ namespace lasd {
 
 template <typename Data>
 class MappableContainer: virtual public TraversableContainer<Data> {
-  // Must extend TraversableContainer<Data>
+    // Must extend TraversableContainer<Data>
 
-private:
+    private:
 
-  // ...
+        // ...
 
-protected:
+    protected:
 
-  // ...
+        // Default constructor
+        // MappableContainer() specifiers;
+        MappableContainer() = default;
 
-public:
+    public:
 
-  // Destructor
-  // ~MappableContainer() specifiers
-  virtual ~MappableContainer() = default;
+        // Destructor
+        // ~MappableContainer() specifiers
+        virtual ~MappableContainer() = default;
 
-  /* ************************************************************************ */
+        /* ************************************************************************ */
 
-  // Copy assignment
-  // type operator=(argument); // Copy assignment of abstract types is not possible.
-  MappableContainer &operator = (const MappableContainer &) = delete;
+        // Copy assignment
+        // type operator=(argument); // Copy assignment of abstract types is not possible.
+        MappableContainer &operator = (const MappableContainer &) = delete;
 
-  // Move assignment
-  // type operator=(argument); // Move assignment of abstract types is not possible.
-  MappableContainer &operator = (MappableContainer &&) noexcept = delete;
+        // Move assignment
+        // type operator=(argument); // Move assignment of abstract types is not possible.
+        MappableContainer &operator = (MappableContainer &&) noexcept = delete;
 
-  /* ************************************************************************ */
+        /* ************************************************************************ */
 
-  // Comparison operators
-  // type operator==(argument) specifiers; // Comparison of abstract types is not possible.
-  // type operator!=(argument) specifiers; // Comparison of abstract types is not possible.
-  bool operator == (const MappableContainer &) const noexcept = delete;
-  bool operator != (const MappableContainer &) const noexcept = delete;
+        // Comparison operators
+        // type operator==(argument) specifiers; // Comparison of abstract types is not possible.
+        // type operator!=(argument) specifiers; // Comparison of abstract types is not possible.
+        bool operator == (const MappableContainer &) const noexcept = delete;
+        bool operator != (const MappableContainer &) const noexcept = delete;
 
-  /* ************************************************************************ */
+        /* ************************************************************************ */
 
-  // Specific member function
+        // Specific member function
 
-  // using MapFun = std::function<void(Data &)>;
-  using MapFun = std::function<void(Data &)>;
+        // using MapFun = std::function<void(Data &)>;
+        using MapFun = std::function<void (Data &)>;
 
-  // type Map(argument) specifiers;
-  virtual void Map(MapFun) = 0;
+        // type Map(argument) specifiers;
+        virtual void Map(MapFun) = 0;
 
 };
 
@@ -68,57 +70,59 @@ public:
 
 template <typename Data>
 class PreOrderMappableContainer: virtual public MappableContainer<Data>, virtual public PreOrderTraversableContainer<Data> {
-  // Must extend MappableContainer<Data>,
-  //             PreOrderTraversableContainer<Data>
+    // Must extend MappableContainer<Data>,
+    //             PreOrderTraversableContainer<Data>
 
-private:
+    private:
 
-  // ...
+        // ...
 
-protected:
+    protected:
 
-  // ...
+        // Default constructor
+        // PreOrderMappableContainer() specifiers;
+        PreOrderMappableContainer() = default;
 
-public:
+    public:
 
-  // Destructor
-  // ~PreOrderMappableContainer() specifiers
-  virtual ~PreOrderMappableContainer() = default;
+        // Destructor
+        // ~PreOrderMappableContainer() specifiers
+        virtual ~PreOrderMappableContainer() = default;
 
-  /* ************************************************************************ */
+        /* ************************************************************************ */
 
-  // Copy assignment
-  // type operator=(argument); // Copy assignment of abstract types is not possible.
-  PreOrderMappableContainer &operator = (const PreOrderMappableContainer &) = delete;
+        // Copy assignment
+        // type operator=(argument); // Copy assignment of abstract types is not possible.
+        PreOrderMappableContainer &operator = (const PreOrderMappableContainer &) = delete;
 
-  // Move assignment
-  // type operator=(argument); // Move assignment of abstract types is not possible.
-  PreOrderMappableContainer &operator = (PreOrderMappableContainer &&) noexcept = delete;
+        // Move assignment
+        // type operator=(argument); // Move assignment of abstract types is not possible.
+        PreOrderMappableContainer &operator = (PreOrderMappableContainer &&) noexcept = delete;
 
-  /* ************************************************************************ */
+        /* ************************************************************************ */
 
-  // Comparison operators
-  // type operator==(argument) specifiers; // Comparison of abstract types is not possible.
-  // type operator!=(argument) specifiers; // Comparison of abstract types is not possible.
-  bool operator == (const PreOrderMappableContainer &) const noexcept = delete;
-  bool operator != (const PreOrderMappableContainer &) const noexcept = delete;
+        // Comparison operators
+        // type operator==(argument) specifiers; // Comparison of abstract types is not possible.
+        // type operator!=(argument) specifiers; // Comparison of abstract types is not possible.
+        bool operator == (const PreOrderMappableContainer &) const noexcept = delete;
+        bool operator != (const PreOrderMappableContainer &) const noexcept = delete;
 
-  /* ************************************************************************ */
+        /* ************************************************************************ */
 
-  // Specific member function
+        // Specific member function
 
-  // using typename MappableContainer<Data>::MapFun;
-  using typename MappableContainer<Data>::MapFun;
+        // using typename MappableContainer<Data>::MapFun;
+        using typename MappableContainer<Data>::MapFun;
 
-  // type PreOrderMap(argument) specifiers;
-  virtual void PreOrderMap(MapFun) = 0;
+        // type PreOrderMap(argument) specifiers;
+        virtual void PreOrderMap(MapFun) = 0;
 
-  /* ************************************************************************ */
+        /* ************************************************************************ */
 
-  // Specific member function (inherited from MappableContainer)
+        // Specific member function (inherited from MappableContainer)
 
-  // type Map(argument) specifiers; // Override MappableContainer member
-  inline void Map(MapFun mapFunction) override { PreOrderMap(mapFunction); }
+        // type Map(argument) specifiers; // Override MappableContainer member
+        inline void Map(MapFun mapFunction) override { PreOrderMap(mapFunction); }
 
 };
 
@@ -126,57 +130,59 @@ public:
 
 template <typename Data>
 class PostOrderMappableContainer: virtual public MappableContainer<Data>, virtual public PostOrderTraversableContainer<Data> {
-  // Must extend MappableContainer<Data>,
-  //             PostOrderTraversableContainer<Data>
+    // Must extend MappableContainer<Data>,
+    //             PostOrderTraversableContainer<Data>
 
-private:
+    private:
 
-  // ...
+        // ...
 
-protected:
+    protected:
 
-  // ...
+        // Default constructor
+        // PostOrderMappableContainer() specifiers;
+        PostOrderMappableContainer() = default;
 
-public:
+    public:
 
-  // Destructor
-  // ~PostOrderMappableContainer() specifiers
-  virtual ~PostOrderMappableContainer() = default;
+        // Destructor
+        // ~PostOrderMappableContainer() specifiers
+        virtual ~PostOrderMappableContainer() = default;
 
-  /* ************************************************************************ */
+        /* ************************************************************************ */
 
-  // Copy assignment
-  // type operator=(argument); // Copy assignment of abstract types is not possible.
-  PostOrderMappableContainer &operator = (const PostOrderMappableContainer &) = delete;
+        // Copy assignment
+        // type operator=(argument); // Copy assignment of abstract types is not possible.
+        PostOrderMappableContainer &operator = (const PostOrderMappableContainer &) = delete;
 
-  // Move assignment
-  // type operator=(argument); // Move assignment of abstract types is not possible.
-  PostOrderMappableContainer &operator = (PostOrderMappableContainer &&) noexcept = delete;
+        // Move assignment
+        // type operator=(argument); // Move assignment of abstract types is not possible.
+        PostOrderMappableContainer &operator = (PostOrderMappableContainer &&) noexcept = delete;
 
-  /* ************************************************************************ */
+        /* ************************************************************************ */
 
-  // Comparison operators
-  // type operator==(argument) specifiers; // Comparison of abstract types is not possible.
-  // type operator!=(argument) specifiers; // Comparison of abstract types is not possible.
-  bool operator == (const PostOrderMappableContainer &) const noexcept = delete;
-  bool operator != (const PostOrderMappableContainer &) const noexcept = delete;
+        // Comparison operators
+        // type operator==(argument) specifiers; // Comparison of abstract types is not possible.
+        // type operator!=(argument) specifiers; // Comparison of abstract types is not possible.
+        bool operator == (const PostOrderMappableContainer &) const noexcept = delete;
+        bool operator != (const PostOrderMappableContainer &) const noexcept = delete;
 
-  /* ************************************************************************ */
+        /* ************************************************************************ */
 
-  // Specific member function
+        // Specific member function
 
-  // using typename MappableContainer<Data>::MapFun;
-  using typename MappableContainer<Data>::MapFun;
+        // using typename MappableContainer<Data>::MapFun;
+        using typename MappableContainer<Data>::MapFun;
 
-  // type PostOrderMap(argument) specifiers;
-  virtual void PostOrderMap(MapFun) = 0;
+        // type PostOrderMap(argument) specifiers;
+        virtual void PostOrderMap(MapFun) = 0;
 
-  /* ************************************************************************ */
+        /* ************************************************************************ */
 
-  // Specific member function (inherited from MappableContainer)
+        // Specific member function (inherited from MappableContainer)
 
-  // type Map(argument) specifiers; // Override MappableContainer member
-  inline void Map(MapFun mapFunction) override { PostOrderMap(mapFunction); }
+        // type Map(argument) specifiers; // Override MappableContainer member
+        inline void Map(MapFun mapFunction) override { PostOrderMap(mapFunction); }
 
 };
 
