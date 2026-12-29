@@ -16,10 +16,7 @@ class Container {
 
     protected:
 
-        // ...
         unsigned long size = 0;
-
-        /* ************************************************************************ */
 
         // Default constructor
         // Container() specifiers;
