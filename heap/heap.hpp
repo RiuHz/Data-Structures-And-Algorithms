@@ -14,38 +14,44 @@ namespace lasd {
 
 template <typename Data>
 class Heap: virtual public SortableLinearContainer<Data>, virtual public ClearableContainer {
-  // Must extend SortableLinearContainer<Data>,
-  //             ClearableContainer
+    // Must extend SortableLinearContainer<Data>,
+    //             ClearableContainer
 
-private:
+    private:
 
-protected:
+        // ...
 
-public:
+    protected:
 
-  // Destructor
-  // ~Heap() specifiers
-  virtual ~Heap() = default;
+        // Default constructor
+        // Heap() specifiers;
+        Heap() = default;
 
-  /* ************************************************************************ */
+    public:
 
-  // Copy assignment
-  // type operator=(argument); // Copy assignment of abstract types is not possible.
-  Heap &operator = (const Heap &) = delete;
+        // Destructor
+        // ~Heap() specifiers
+        virtual ~Heap() = default;
 
-  // Move assignment
-  // type operator=(argument); // Move assignment of abstract types is not possible.
-  Heap &operator = (Heap &&) noexcept = delete;
+        /* ************************************************************************ */
 
-  /* ************************************************************************ */
+        // Copy assignment
+        // type operator=(argument); // Copy assignment of abstract types is not possible.
+        Heap &operator = (const Heap &) = delete;
 
-  // Specific member functions
+        // Move assignment
+        // type operator=(argument); // Move assignment of abstract types is not possible.
+        Heap &operator = (Heap &&) noexcept = delete;
 
-  // type IsHeap(argument) specifiers;
-  virtual const bool IsHeap() const noexcept = 0;
+        /* ************************************************************************ */
 
-  // type Heapify(argument) specifiers;
-  virtual void Heapify() noexcept = 0;
+        // Specific member functions
+
+        // type IsHeap(argument) specifiers;
+        virtual const bool IsHeap() const noexcept = 0;
+
+        // type Heapify(argument) specifiers;
+        virtual void Heapify() noexcept = 0;
 
 };
 
