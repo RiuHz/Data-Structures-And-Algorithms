@@ -4,15 +4,21 @@ namespace lasd {
 /* ************************************************************************** */
 
 template <typename Data>
-HeapVec<Data> & HeapVec<Data>::operator = (const HeapVec<Data> & copyHeapVec) {
-    Vector<Data>::operator = (copyHeapVec);
+HeapVec<Data> & HeapVec<Data>::operator = (const HeapVec<Data> & heapVec) {
+    if (this == &heapVec)
+        return *this;
+
+    Vector<Data>::operator = (heapVec);
 
     return *this;
 }
 
 template <typename Data>
-HeapVec<Data> & HeapVec<Data>::operator = (HeapVec<Data> && moveHeapVec) noexcept {
-    Vector<Data>::operator = (std::move(moveHeapVec));
+HeapVec<Data> & HeapVec<Data>::operator = (HeapVec<Data> && heapVec) noexcept {
+    if (this == &heapVec)
+        return *this;
+
+    Vector<Data>::operator = std::move(heapVec);
 
     return *this;
 }
@@ -42,6 +48,7 @@ void HeapVec<Data>::Heapify(const unsigned long lenght, const unsigned long inde
 
     if (max != index) {
         std::swap(Elements[max], Elements[index]);
+
         Heapify(lenght, max);
     }
 }
@@ -54,11 +61,14 @@ inline void HeapVec<Data>::Sort() noexcept {
 
     unsigned long length = size;
 
-    for (unsigned long index = size - 1; index > 0 && index != invalidIndex; index--) {
+    while (lenght > 1) {
         std::swap(Elements[0], Elements[index]);
+
         length -= 1;
+
         Heapify(length, 0);
     }
+
 }
 
 /* ************************************************************************** */
