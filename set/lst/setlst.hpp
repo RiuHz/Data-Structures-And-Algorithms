@@ -149,7 +149,11 @@ class SetLst: virtual public Set<Data>, virtual protected List<Data> {
 
         // Auxiliary functions, if necessary!
 
-        inline void Remove (Node **) noexcept;
+        inline void Insert(Node **, const Data &);
+
+        inline void Insert(Node **, Data &&);
+
+        inline void Remove(Node **);
         
         /* ************************************************************************ */
 
