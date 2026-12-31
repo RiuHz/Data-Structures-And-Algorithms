@@ -24,40 +24,25 @@ SetVec<Data>::SetVec(MappableContainer<Data> && container) noexcept : SetVec<Dat
 /* ************************************************************************** */
 
 template <typename Data>
-SetVec<Data>::SetVec(const SetVec & copySet) {
-    head = copySet.head;
-    size = copySet.size;
-    capacity = copySet.capacity;
-    Elements = new Data[capacity] {};
+SetVec<Data> & SetVec<Data>::operator = (const SetVec & setVec) {
+    if (this == &setVec)
+        return *this;
 
-    for (unsigned long index = 0; index < size; index++)
-        Elements[getSetIndex(index)] = copySet.Elements[getSetIndex(index)];
-}
-
-template <typename Data>
-SetVec<Data>::SetVec(SetVec && moveSet) noexcept {
-    std::swap(size, moveSet.size);
-    std::swap(Elements, moveSet.Elements);
-    std::swap(capacity, moveSet.capacity);
-    std::swap(head, moveSet.head);
-}
-
-/* ************************************************************************** */
-
-template <typename Data>
-SetVec<Data> & SetVec<Data>::operator = (const SetVec & copySet) {
-    SetVec<Data> tempSet(copySet);
-    std::swap(*this, tempSet);
+    SetVec<Data> temp(setVec);
+    std::swap(*this, temp);
 
     return *this;
 }
 
 template <typename Data>
-SetVec<Data> & SetVec<Data>::operator = (SetVec && moveSet) noexcept {
-    std::swap(size, moveSet.size);
-    std::swap(Elements, moveSet.Elements);
-    std::swap(capacity, moveSet.capacity);
-    std::swap(head, moveSet.head);
+SetVec<Data> & SetVec<Data>::operator = (SetVec && setVec) noexcept {
+    if (this == &setVec)
+        return *this;
+
+    std::swap(size, setVec.size);
+    std::swap(capacity, setVec.capacity);
+    std::swap(Elements, setVec.Elements);
+    std::swap(head, setVec.head);
 
     return *this;
 }
@@ -65,12 +50,12 @@ SetVec<Data> & SetVec<Data>::operator = (SetVec && moveSet) noexcept {
 /* ************************************************************************** */
 
 template <typename Data>
-bool SetVec<Data>::operator == (const SetVec & setVector) const noexcept {
-    if (size != setVector.size)
+bool SetVec<Data>::operator == (const SetVec & setVec) const noexcept {
+    if (size != setVec.size)
         return false;
     
     for (unsigned long index = 0; index < size; index++)
-        if (operator[](index) != setVector.operator[](index))
+        if (operator[](index) != setVec.operator[](index))
             return false;
     
     return true;
@@ -81,7 +66,7 @@ bool SetVec<Data>::operator == (const SetVec & setVector) const noexcept {
 template <typename Data>
 inline const Data & SetVec<Data>::Min() const {
     if (this -> Empty())
-        throw std::length_error("Struttura vuota");
+        throw std::length_error("Empty Data Structure");
 
     return operator[](0);
 }
@@ -89,12 +74,11 @@ inline const Data & SetVec<Data>::Min() const {
 template <typename Data>
 Data SetVec<Data>::MinNRemove() {
     if (this -> Empty())
-        throw std::length_error("Struttura vuota");
+        throw std::length_error("Empty Data Structure");
 
-    Data element = std::move(Elements[getSetIndex(0)]);
+    Data element = std::move(Elements[setIndex(0)]);
     
-    incrementHead();
-    size--;
+    RemoveMin();
 
     return element;
 }
@@ -102,16 +86,17 @@ Data SetVec<Data>::MinNRemove() {
 template <typename Data>
 void SetVec<Data>::RemoveMin() {
     if (this -> Empty())
-        throw std::length_error("Struttura vuota");
+        throw std::length_error("Empty Data Structure");
 
     incrementHead();
+    
     size--;
 }
 
 template <typename Data>
 inline const Data & SetVec<Data>::Max() const {
     if (this -> Empty())
-        throw std::length_error("Struttura vuota");
+        throw std::length_error("Empty Data Structure");
 
     return operator[](size - 1);
 }
@@ -119,10 +104,11 @@ inline const Data & SetVec<Data>::Max() const {
 template <typename Data>
 Data SetVec<Data>::MaxNRemove() {
     if (this -> Empty())
-        throw std::length_error("Struttura vuota");
+        throw std::length_error("Empty Data Structure");
 
-    Data element = std::move(Elements[getSetIndex(size - 1)]);
-    size--;
+    Data element = std::move(Elements[setIndex(size - 1)]);
+
+    RemoveMax();
 
     return element;
 }
@@ -130,7 +116,7 @@ Data SetVec<Data>::MaxNRemove() {
 template <typename Data>
 void SetVec<Data>::RemoveMax() {
     if (this -> Empty())
-        throw std::length_error("Struttura vuota");
+        throw std::length_error("Empty Data Structure");
 
     size--;
 }
@@ -140,30 +126,29 @@ void SetVec<Data>::RemoveMax() {
 template <typename Data>
 const Data & SetVec<Data>::Predecessor(const Data & element) const {
     if (this -> Empty())
-        throw std::length_error("Predecessore non trovato");
+        throw std::length_error("Predecessor not Found");
 
-    unsigned long index = Search(element);
+    const unsigned long index = BinarySearch(element);
 
-    if (!isValidIndex(index) || isntValidPredecessor(index, element))
-        throw std::length_error("Predecessore non trovato");
+    if (index == head)
+        throw std::length_error("Predecessor not Found");
     
-    return (containsElement(index, element) ? operator[](index - 1) : operator[](index));
+    return operator[](index - 1);
 }
 
 template <typename Data>
 Data SetVec<Data>::PredecessorNRemove(const Data & element) {
     if (this -> Empty())
-        throw std::length_error("Predecessore non trovato");
+        throw std::length_error("Predecessor not Found");
 
-    unsigned long index = Search(element);
+    const unsigned long index = BinarySearch(element);
 
-    if (!isValidIndex(index) || isntValidPredecessor(index, element))
-        throw std::length_error("Predecessore non trovato");
+    if (index == head)
+        throw std::length_error("Predecessor not Found");
 
-    index = (containsElement(index, element) ? index - 1 : index);
-
-    Data predecessor = std::move(Elements[getSetIndex(index)]);
-    Remove(index);
+    Data predecessor = std::move(Elements[setIndex(index - 1)]);
+    
+    Remove(index - 1);
 
     return predecessor;
 }
@@ -171,42 +156,50 @@ Data SetVec<Data>::PredecessorNRemove(const Data & element) {
 template <typename Data>
 void SetVec<Data>::RemovePredecessor(const Data & element) {
     if (this -> Empty())
-        throw std::length_error("Predecessore non trovato");
+        throw std::length_error("Predecessor not Found");
 
-    unsigned long index = Search(element);
+    const unsigned long index = BinarySearch(element);
 
-    if (!isValidIndex(index) || isntValidPredecessor(index, element))
-        throw std::length_error("Predecessore non trovato");
+    if (index == head)
+        throw std::length_error("Predecessor not Found");
 
-    index = (containsElement(index, element) ? index - 1 : index);
-    Remove(index);
+    Remove(index - 1);
 }
 
 template <typename Data>
 const Data & SetVec<Data>::Successor(const Data & element) const {
     if (this -> Empty())
-        throw std::length_error("Successore non trovato");
+        throw std::length_error("Successor not Found");
 
-    unsigned long index = Search(element);
+    const unsigned long index = BinarySearch(element);
 
-    if (isGreatestInSet(index))
-        throw std::length_error("Successore non trovato");
+    if (index == size)
+        throw std::length_error("Successor not Found");
 
-    return operator[](index + 1);
+    if (index == size - 1 && operator[](index) == element)
+        throw std::length_error("Successor not Found");
+
+    return (operator[](index) == element) ? operator[](index + 1) : operator[](index);
 }
 
 template <typename Data>
 Data SetVec<Data>::SuccessorNRemove(const Data & element) {
     if (this -> Empty())
-        throw std::length_error("Successore non trovato");
+        throw std::length_error("Successor not Found");
 
-    unsigned long index = Search(element);
+    const unsigned long index = BinarySearch(element);
 
-    if (isGreatestInSet(index))
-        throw std::length_error("Successore non trovato");
+    if (index == size)
+        throw std::length_error("Successor not Found");
 
-    Data successor = std::move(Elements[getSetIndex(index + 1)]);
-    Remove(index + 1);
+    if (index == size - 1 && operator[](index) == element)
+        throw std::length_error("Successor not Found");
+
+    const unsigned long successorIndex = (operator[](index) == element) ? index + 1 : index;
+
+    Data successor = std::move(Elements[set(successorIndex)]);
+
+    Remove(successorIndex);
 
     return successor;
 }
@@ -214,36 +207,44 @@ Data SetVec<Data>::SuccessorNRemove(const Data & element) {
 template <typename Data>
 void SetVec<Data>::RemoveSuccessor(const Data & element) {
     if (this -> Empty())
-        throw std::length_error("Successore non trovato");
+        throw std::length_error("Successor not Found");
 
-    unsigned long index = Search(element);
+    const unsigned long index = BinarySearch(element);
 
-    if (isGreatestInSet(index))
-        throw std::length_error("Successore non trovato");
+    if (index == size)
+        throw std::length_error("Successor not Found");
 
-    Remove(index + 1);
+    if (index == size - 1 && operator[](index) == element)
+        throw std::length_error("Successor not Found");
+
+    const unsigned long successorIndex = (operator[](index) == element) ? index + 1 : index;
+
+    Remove(successorIndex);
 }
 
 /* ************************************************************************** */
 
 template<typename Data>
 bool SetVec<Data>::Insert(const Data & element){
-    unsigned long index = Search(element);
+    unsigned long index = BinarySearch(element);
 
-    if (isValidIndex(index) && operator[](index) == element)
+    if (index == size)
         return false;
 
-    if (setIsFull())
+    if (operator[](index) == element)
+        return false;
+    
+    if (size == capacity)
         Resize(capacity << 1);
 
-    if (!isValidIndex(index))
+    if (index == 0)
         InsertAtBack(element);
-    else if (isGreatestInSet(index))
+
+    else if (index == size - 1)
         InsertAtFront(element);
-    else if (hasLessElementsBefore(index))
-        InsertLeftHalf(index, element);
+
     else
-        InsertRightHalf(index, element);
+        Insert(index, element);
 
     size++;
     
@@ -252,22 +253,25 @@ bool SetVec<Data>::Insert(const Data & element){
 
 template<typename Data>
 bool SetVec<Data>::Insert(Data && element){
-    unsigned long index = Search(element);
+    unsigned long index = BinarySearch(element);
 
-    if (isValidIndex(index) && operator[](index) == element )
+    if (index == size)
+        return false;
+
+    if (operator[](index) == element)
         return false;
     
-    if (setIsFull())
+    if (size == capacity)
         Resize(capacity << 1);
 
-    if (!isValidIndex(index))
+    if (index == 0)
         InsertAtBack(std::move(element));
-    else if (isGreatestInSet(index))
+
+    else if (index == size - 1)
         InsertAtFront(std::move(element));
-    else if (hasLessElementsBefore(index))
-        InsertLeftHalf(index, std::move(element));
+
     else
-        InsertRightHalf(index, std::move(element));
+        Insert(index, std::move(element));
 
     size++;
     
@@ -279,14 +283,17 @@ bool SetVec<Data>::Remove(const Data & element) noexcept {
     if (this -> Empty())
         return false;
     
-    unsigned long index = Search(element);
+    unsigned long index = BinarySearch(element);
 
-    if (!isValidIndex(index) || operator[](index) != element)
+    if (index == size)
+        return false;
+
+    if (operator[](index) != element)
         return false;
 
     Remove(index);
 
-    if (isEligibleForReduce())
+    if (size <= (capacity >> 2) && (capacity >> 1) >= 16)
         Resize(capacity >> 1);
 
     return true;
@@ -297,21 +304,18 @@ bool SetVec<Data>::Remove(const Data & element) noexcept {
 template <typename Data>
 const Data & SetVec<Data>::operator[](const unsigned long index) const {
     if (index >= size)
-        throw std::out_of_range("Indice non valido");
+        throw std::out_of_range("Invalid Index");
 
-    return Elements[getSetIndex(index)];
+    return Elements[setIndex(index)];
 }
 
 /* ************************************************************************** */
 
 template<typename Data>
 bool SetVec<Data>::Exists(const Data & element) const noexcept{
-    unsigned long index = Search(element);
+    unsigned long index = BinarySearch(element);
 
-    if (isValidIndex(index) && operator[](index) == element)
-        return true;
-    
-    return false;
+    return index != size && operator[](index) == element;
 }
 
 /* ************************************************************************** */
@@ -323,119 +327,142 @@ inline void SetVec<Data>::Clear() {
         capacity = 16;
         Elements = new Data[capacity] {};
     }
+
     head = size = 0;
 }
 
 /* ************************************************************************** */
 
 template <typename Data>
-SetVec<Data>::SetVec(const unsigned long newCapacity) {
-    capacity = newCapacity;
-    Elements = new Data[capacity] {};
-}
-
-template <typename Data>
-const unsigned long SetVec<Data>::Search(const Data & element) const noexcept {
-    unsigned long i = 0;
-    unsigned long j = size - 1;
+SetVec<Data>::SetVec(const unsigned long capacity) {
+    this -> capacity = capacity;
     
-    while(i <= j && j != invalidIndex){
-        unsigned long q = (i + j) / 2;
-
-        if (operator[](q) == element)
-            return q;
-        else if(operator[](q) < element)
-            i = q + 1;
-        else
-            j = q - 1;
-    }
-
-    return j;
+    Elements = new Data[this -> capacity] {};
 }
 
+/* ************************************************************************** */
+
 template <typename Data>
-void SetVec<Data>::Resize(const unsigned long newCapacity) {
-    SetVec<Data> tempSet(newCapacity);
+void SetVec<Data>::Resize(const unsigned long capacity) {
+    SetVec<Data> temp(capacity);
 
     for (unsigned long index = 0; index < size; index++)
-        std::swap(Elements[getSetIndex(index)], tempSet.Elements[index]);
+        std::swap(Elements[setIndex(index)], temp.Elements[setIndex(index)]);
 
-    std::swap(Elements, tempSet.Elements);
-    capacity = newCapacity;
-    head = 0;
+    std::swap(Elements, temp.Elements);
+
+    this -> capacity = capacity;
 }
+
+/* ************************************************************************** */
 
 template <typename Data>
 inline void SetVec<Data>::InsertAtBack(const Data & element) noexcept {
     decrementHead();
-    Elements[getSetIndex(0)] = element;
-}
 
-template <typename Data>
-inline void SetVec<Data>::InsertAtFront(const Data & element) noexcept {
-    Elements[getSetIndex(size)] = element;
-}
-
-template <typename Data>
-inline void SetVec<Data>::InsertLeftHalf(const unsigned long index, const Data & element) noexcept {
-    decrementHead();
-    LeftShift(1, index + 1);
-    Elements[getSetIndex(index + 1)] = element;
-}
-
-template <typename Data>
-inline void SetVec<Data>::InsertRightHalf(const unsigned long index, const Data & element) noexcept {
-    RightShift(index + 1, size - 1);
-    Elements[getSetIndex(index + 1)] = element;
+    Elements[setIndex(0)] = element;
 }
 
 template <typename Data>
 inline void SetVec<Data>::InsertAtBack(const Data && element) noexcept {
     decrementHead();
-    Elements[getSetIndex(0)] = std::move(element);
+
+    Elements[setIndex(0)] = std::move(element);
+}
+
+template <typename Data>
+inline void SetVec<Data>::InsertAtFront(const Data & element) noexcept {
+    Elements[setIndex(size)] = element;
 }
 
 template <typename Data>
 inline void SetVec<Data>::InsertAtFront(const Data && element) noexcept {
-    Elements[getSetIndex(size)] = std::move(element);
+    Elements[setIndex(size)] = std::move(element);
+}
+
+/* ************************************************************************** */
+
+template <typename Data>
+inline void SetVec<Data>::Insert(const unsigned long index, const Data & element) noexcept {
+    if (index > (size >> 1)) 
+        RightShift(index + 1, size - 1);
+    
+    else {
+        decrementHead();
+
+        LeftShift(1, index);    
+    }
+    
+    Elements[setIndex(index)] = element;
 }
 
 template <typename Data>
-inline void SetVec<Data>::InsertLeftHalf(const unsigned long index, const Data && element) noexcept {
-    decrementHead();
-    LeftShift(1, index + 1);
-    Elements[getSetIndex(index + 1)] = std::move(element);
+inline void SetVec<Data>::Insert(const unsigned long index, const Data && element) noexcept {
+    if (index > (size >> 1)) 
+        RightShift(index + 1, size - 1);
+    
+    else {
+        decrementHead();
+
+        LeftShift(1, index);    
+    }
+
+    Elements[setIndex(index)] = std::move(element);
 }
 
-template <typename Data>
-inline void SetVec<Data>::InsertRightHalf(const unsigned long index, const Data && element) noexcept {
-    RightShift(index + 1, size - 1);
-    Elements[getSetIndex(index + 1)] = std::move(element);
-}
+/* ************************************************************************** */
 
 template <typename Data>
-void SetVec<Data>::Remove(const unsigned long index) noexcept {
+void Remove(const unsigned long index) noexcept {
     if (index == 0)
         incrementHead();
-    else if (hasLessElementsBefore(index)) {
-        RightShift(0, index - 1);
-        incrementHead();
-    } else
+
+    else if (index > (size >> 1))
         LeftShift(index + 1, size - 1);
+
+    else {
+        RightShift(0, index - 1);
+
+        incrementHead();
+    }
 
     size--;
 }
 
+/* ************************************************************************** */
+
 template <typename Data>
 inline void SetVec<Data>::LeftShift(const unsigned long start, const unsigned long end) noexcept {
     for (unsigned long index = start; index <= end; index++)
-        std::swap(Elements[getSetIndex(index - 1)], Elements[getSetIndex(index)]);
+        std::swap(Elements[setIndex(index)], Elements[setIndex(index - 1)]);
 }
 
 template <typename Data>
 inline void SetVec<Data>::RightShift(const unsigned long start, const unsigned long end) noexcept {
-    for (unsigned long index = end; index >= start && isValidIndex(index); index--)
-        std::swap(Elements[getSetIndex(index + 1)], Elements[getSetIndex(index)]);
+    for (unsigned long index = end; index > start; index--)
+        std::swap(Elements[setIndex(index)], Elements[setIndex(index - 1)]);
+}
+
+/* ************************************************************************** */
+
+template <typename Data>
+const unsigned long SetVec<Data>::BinarySearchRecursive(const Data & element, const unsigned long left, const unsigned long right) const noexcept {
+   
+    if (left > right)
+        return left;
+
+    const unsigned long mid = left + (right - left) / 2;
+
+    if (operator[](mid) == element)
+        return mid;
+
+    if (operator[](mid) < element)
+        return BinarySearchRecursive(element, mid + 1, right);
+
+    if (mid == 0)
+        return size;
+
+    return BinarySearchRecursive(element, left, mid - 1);
 }
 
 /* ************************************************************************** */
