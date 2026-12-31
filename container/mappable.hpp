@@ -190,6 +190,4 @@ class PostOrderMappableContainer: virtual public MappableContainer<Data>, virtua
 
 }
 
-#include "mappable.cpp"
-
 #endif
