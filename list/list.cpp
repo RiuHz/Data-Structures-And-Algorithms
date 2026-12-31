@@ -16,23 +16,27 @@ List<Data>::Node::Node(Data && data) noexcept {
 /* ********************************************************************** */
 
 template <typename Data>
-List<Data>::Node::Node(const List<Data>::Node & copyNode) {
-    element = copyNode.element;
+List<Data>::Node::Node(const List<Data>::Node & node) {
+    element = node.element;
 }
 
 template <typename Data>
-List<Data>::Node::Node(List<Data>::Node && moveNode) noexcept {
-    std::swap(element, moveNode.element);
-    std::swap(next, moveNode.next);
+List<Data>::Node::Node(List<Data>::Node && node) noexcept {
+    std::swap(element, node.element);
+    std::swap(next, node.next);
 };
 
 /* ********************************************************************** */
 
 template <typename Data>
 bool List<Data>::Node::operator == (const List<Data>::Node & node) const noexcept {
-    return (element == node.element) && 
-    ((next == nullptr && node.next == nullptr) ||
-    ((next != nullptr && node.next != nullptr) && (*(next) == *(node.next))));
+    if (element != node.element)
+        return false;
+
+    if (next != nullptr && node.next != nullptr)
+        return *(next) == *(node.next);
+
+    return next == node.next;
 }
 
 /* ************************************************************************** */
@@ -58,8 +62,8 @@ List<Data>::List(MappableContainer<Data> && container) noexcept {
 /* ********************************************************************** */
 
 template <typename Data>
-List<Data>::List(const List<Data> & copyList) {
-    copyList.PreOrderTraverse(
+List<Data>::List(const List<Data> & list) {
+    list.PreOrderTraverse(
         [this] (const Data & data) {
             InsertAtBack(data);
         }
@@ -67,54 +71,56 @@ List<Data>::List(const List<Data> & copyList) {
 }
 
 template <typename Data>
-List<Data>::List(List<Data> && moveList) noexcept {
-    std::swap(size, moveList.size);
-    std::swap(head, moveList.head);
-    std::swap(tail, moveList.tail);
+List<Data>::List(List<Data> && list) noexcept {
+    std::swap(size, list.size);
+    std::swap(head, list.head);
+    std::swap(tail, list.tail);
 }
 
 /* ********************************************************************** */
 
 template <typename Data>
-List<Data> & List<Data>::operator = (const List<Data> & copyList) {
-    if (copyList.Empty())
+List<Data> & List<Data>::operator = (const List<Data> & list) {
+    if (this == &list)
+        return *this;
+
+    if (list.Empty()) {
         Clear();
-    else if (size <= copyList.size) {
-        Node * copyNode = copyList.head;
 
-        for (Node * node = head; node != nullptr; node = node -> next, copyNode = copyNode -> next)
-            node -> element = copyNode -> element;
-
-        while (copyNode != nullptr) {
-            InsertAtBack(copyNode -> element);
-            copyNode = copyNode -> next;
-        }
-                
-    } else {
-        Node * node = head;
-
-        for (Node * copyNode = copyList.head; copyNode != nullptr; node = node -> next, copyNode = copyNode -> next)
-            node -> element = copyNode -> element;
-
-        tail = head;
-
-        while (tail -> next != node)
-            tail = tail -> next;
-
-        tail -> next = nullptr;
-        delete node;
+        return *this;
     }
 
-    size = copyList.size;
+    Node *node = head;
+    Node *listNode = list.head;
+
+    while (node != nullptr && listNode != nullptr) {
+        node -> element = listNode -> element;
+
+        node = node -> next;
+        listNode = listNode -> next;
+    }
+
+    while (size < list.size) {
+        InsertAtBack(listNode -> element);
+
+        listNode = listNode -> next;
+    }
+
+    while (size > list.size) {
+        RemoveFromBack();
+    }
 
     return *this;
 }
 
 template <typename Data>
-List<Data> & List<Data>::operator = (List<Data> && moveList) noexcept {
-    std::swap(size, moveList.size);
-    std::swap(head, moveList.head);
-    std::swap(tail, moveList.tail);
+List<Data> & List<Data>::operator = (List<Data> && list) noexcept {
+    if (this == &list)
+        return *this;
+
+    std::swap(size, list.size);
+    std::swap(head, list.head);
+    std::swap(tail, list.tail);
 
     return *this;
 }
@@ -123,35 +129,39 @@ List<Data> & List<Data>::operator = (List<Data> && moveList) noexcept {
 
 template <typename Data>
 inline bool List<Data>::operator == (const List<Data> & list) const noexcept {
-    return (size == list.size) && 
-    ((head == nullptr && list.head == nullptr) ||
-    ((head != nullptr && list.head != nullptr) && (*(head) == *(list.head))));
+    if (size != list.size)
+        return false;
+
+    if (head != nullptr && list.head != nullptr)
+        return *(head) == *(list.head);
+
+    return head == list.head;
 }
 
 /* ********************************************************************** */
 
 template <typename Data>
 void List<Data>::InsertAtFront(const Data & data) {
-    Node * newNode = new Node(data);
+    Node * node = new Node(data);
 
-    newNode -> next = head;
-    head = newNode;
+    node -> next = head;
+    head = node;
 
     if (this -> Empty())
-        tail = newNode;
+        tail = node;
     
     size++;
 }
 
 template <typename Data>
 void List<Data>::InsertAtFront(Data && data) {
-    Node * newNode = new Node(std::move(data));
+    Node * node = new Node(std::move(data));
 
-    newNode -> next = head;
-    head = newNode;
+    node -> next = head;
+    head = node;
 
     if (this -> Empty())
-        tail = newNode;
+        tail = node;
     
     size++;
 }
@@ -159,9 +169,9 @@ void List<Data>::InsertAtFront(Data && data) {
 template <typename Data>
 void List<Data>::RemoveFromFront() {
     if (this -> Empty())
-        throw std::length_error("Struttura vuota");
+        throw std::length_error("Empty Data Structure");
 
-    Node *removeNode = head;
+    Node *node = head;
 
     if (size == 1)
         head = tail = nullptr;
@@ -170,14 +180,14 @@ void List<Data>::RemoveFromFront() {
     
     size--;
 
-    removeNode -> next = nullptr;
-    delete removeNode;
+    node -> next = nullptr;
+    delete node;
 }
 
 template <typename Data>
 Data List<Data>::FrontNRemove() {
     if (this -> Empty())
-        throw std::length_error("Struttura vuota");
+        throw std::length_error("Empty Data Structure");
 
     Data data = std::move(head -> element);
 
@@ -190,28 +200,28 @@ Data List<Data>::FrontNRemove() {
 
 template <typename Data>
 void List<Data>::InsertAtBack(const Data & data) {
-    Node * newNode = new Node(data);
+    Node * node = new Node(data);
 
     if (this -> Empty())
-        head = newNode;
+        head = node;
     else
-        tail -> next = newNode;
+        tail -> next = node;
     
-    tail = newNode;
+    tail = node;
     
     size++;
 }
 
 template <typename Data>
 void List<Data>::InsertAtBack(Data && data) {
-    Node * newNode = new Node(std::move(data));
+    Node * node = new Node(std::move(data));
 
     if (this -> Empty())
-        head = newNode;
+        head = node;
     else
-        tail -> next = newNode;
+        tail -> next = node;
     
-    tail = newNode;
+    tail = node;
     
     size++;
 }
@@ -219,16 +229,16 @@ void List<Data>::InsertAtBack(Data && data) {
 template <typename Data>
 void List<Data>::RemoveFromBack() {
     if (this -> Empty())
-        throw std::length_error("Struttura vuota");
+        throw std::length_error("Empty Data Structure");
 
-    Node *removeNode = tail;
+    Node *node = tail;
 
     if (size == 1)
         head = tail = nullptr;
     else {
         tail = head;
 
-        while (tail -> next != removeNode)
+        while (tail -> next != node)
             tail = tail -> next;
 
         tail -> next = nullptr;
@@ -236,13 +246,13 @@ void List<Data>::RemoveFromBack() {
     
     size--;
 
-    delete removeNode;
+    delete node;
 }
 
 template <typename Data>
 Data List<Data>::BackNRemove() {
     if (this -> Empty())
-        throw std::length_error("Struttura vuota");
+        throw std::length_error("Empty Data Structure");
 
     Data data = std::move(tail -> element);
 
@@ -256,20 +266,20 @@ Data List<Data>::BackNRemove() {
 template <typename Data>
 Data & List<Data>::operator[](const unsigned long index) {
     if (index >= size)
-        throw std::out_of_range("Indice non valido");
+        throw std::out_of_range("Invalid Index");
 
-    Node *searchNode = head;
+    Node *node = head;
 
     for (unsigned long j = 0; j < index; j++)
-        searchNode = searchNode -> next;
+        node = node -> next;
 
-    return searchNode -> element;
+    return node -> element;
 }
 
 template <typename Data>
 inline Data & List<Data>::Front() {
     if (this -> Empty())
-        throw std::length_error("Struttura vuota");
+        throw std::length_error("Empty Data Structure");
 
     return head -> element;
 }
@@ -277,30 +287,30 @@ inline Data & List<Data>::Front() {
 template <typename Data>
 inline Data & List<Data>::Back() {
     if (this -> Empty())
-        throw std::length_error("Struttura vuota");
+        throw std::length_error("Empty Data Structure");
 
     return tail -> element;
 }
 
 /* ********************************************************************** */
 
-    template <typename Data>
+template <typename Data>
 const Data & List<Data>::operator[](const unsigned long index) const {
     if (index >= size)
-        throw std::out_of_range("Indice non valido");
+        throw std::out_of_range("Invalid Index");
 
-    Node *searchNode = head;
+    Node *node = head;
 
     for (unsigned long j = 0; j < index; j++)
-        searchNode = searchNode -> next;
+        node = node -> next;
 
-    return searchNode -> element;
+    return node -> element;
 }
 
 template <typename Data>
 inline const Data & List<Data>::Front() const {
     if (this -> Empty())
-        throw std::length_error("Struttura vuota");
+        throw std::length_error("Empty Data Structure");
 
     return head -> element;
 }
@@ -308,7 +318,7 @@ inline const Data & List<Data>::Front() const {
 template <typename Data>
 inline const Data & List<Data>::Back() const {
     if (this -> Empty())
-        throw std::length_error("Struttura vuota");
+        throw std::length_error("Empty Data Structure");
 
     return tail -> element;
 }
@@ -321,12 +331,13 @@ inline void List<Data>::PreOrderMap(MapFun mapFunction) {
 
     while (node != nullptr) {
         mapFunction(node -> element);
+
         node = node -> next;
     }
 }
 
 template <typename Data>
-void List<Data>::PostOrderMap(MapFun mapFunction, List<Data>::Node * node) {
+void List<Data>::PostOrderMapRecursive(MapFun mapFunction, List<Data>::Node * node) {
     if (node == nullptr)
         return;
 
@@ -342,12 +353,13 @@ inline void List<Data>::PreOrderTraverse(TraverseFun traverseFunction) const {
 
     while (node != nullptr) {
         traverseFunction(node -> element);
+
         node = node -> next;
     }
 }
 
 template <typename Data>
-void List<Data>::PostOrderTraverse(TraverseFun traverseFunction, const List<Data>::Node * node) const {
+void List<Data>::PostOrderTraverseRecursive(TraverseFun traverseFunction, const List<Data>::Node * node) const {
     if (node == nullptr)
         return;
 
